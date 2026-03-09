@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Threshold Bio — Investor Overview</title>
+  <style>
+    :root {
+      --green: #1a7a4a;
+      --green-light: #2aa05f;
+      --green-pale: #e8f5ee;
+      --dark: #0d1a12;
+      --grey: #4a5568;
+      --light: #f7faf8;
+      --accent: #f0a500;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #1a2b22;
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #d4e8dc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--grey);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--green); }
+
+    .nav-cta {
+      background: var(--green);
+      color: white !important;
+      padding: 8px 20px;
+      border-radius: 6px;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--green-light) !important; color: white !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0d1a12 0%, #1a4a2e 50%, #0d2818 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 5% 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(42,160,95,0.15) 0%, transparent 70%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231a7a4a' fill-opacity='0.06'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; max-width: 860px; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(42,160,95,0.2);
+      border: 1px solid rgba(42,160,95,0.4);
+      color: #7adba0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 800;
+      color: white;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, #2aa05f, #7adba0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.72);
+      max-width: 620px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--green-light);
+      color: white;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { background: #35c874; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(42,160,95,0.35); }
+
+    .btn-outline {
+      background: transparent;
+      color: rgba(255,255,255,0.85);
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+
+    .btn-outline:hover { border-color: rgba(255,255,255,0.6); color: white; }
+
+    .hero-stats {
+      margin-top: 4rem;
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat { text-align: center; }
+
+    .hero-stat .num {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #7adba0;
+      display: block;
+    }
+
+    .hero-stat .label {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* SECTIONS */
+    section { padding: 90px 5%; }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-intro {
+      font-size: 1.1rem;
+      color: var(--grey);
+      max-width: 680px;
+      margin-bottom: 3rem;
+    }
+
+    /* PROBLEM */
+    #problem {
+      background: var(--dark);
+      color: white;
+    }
+
+    #problem .section-label { color: #7adba0; }
+    #problem h2 { color: white; }
+    #problem .section-intro { color: rgba(255,255,255,0.65); }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .problem-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+
+    .problem-card .icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .problem-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+
+    .problem-card p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.6;
+    }
+
+    .problem-card .stat {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #7adba0;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    /* SOLUTION */
+    #solution { background: var(--light); }
+
+    .solution-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .solution-visual {
+      background: linear-gradient(135deg, #0d2818 0%, #1a4a2e 100%);
+      border-radius: 16px;
+      padding: 3rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .solution-visual::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(ellipse at center, rgba(42,160,95,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .dna-steps {
+      position: relative;
+      z-index: 1;
+    }
+
+    .dna-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .dna-step:last-child { margin-bottom: 0; }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      background: rgba(42,160,95,0.25);
+      border: 1.5px solid rgba(42,160,95,0.5);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #7adba0;
+    }
+
+    .step-text h4 {
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .step-text p {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .solution-points { list-style: none; }
+
+    .solution-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+      font-size: 0.97rem;
+      color: #2d3748;
+    }
+
+    .solution-points .check {
+      color: var(--green);
+      font-size: 1.1rem;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    /* DIFFERENTIATORS */
+    #differentiators { background: white; }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .diff-card {
+      border: 1.5px solid #d4e8dc;
+      border-radius: 12px;
+      padding: 2rem;
+      transition: all 0.25s;
+    }
+
+    .diff-card:hover {
+      border-color: var(--green);
+      box-shadow: 0 6px 24px rgba(26,122,74,0.1);
+      transform: translateY(-2px);
+    }
+
+    .diff-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--green-pale);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .diff-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .diff-card p {
+      font-size: 0.88rem;
+      color: var(--grey);
+      line-height: 1.55;
+    }
+
+    /* MARKET */
+    #market {
+      background: linear-gradient(180deg, #f7faf8 0%, #e8f5ee 100%);
+    }
+
+    .market-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .market-numbers {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .market-num-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      border-left: 4px solid var(--green);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .market-num-card .big {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--green);
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .market-num-card .desc {
+      font-size: 0.9rem;
+      color: var(--grey);
+    }
+
+    .market-drivers h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+    }
+
+    .driver-item {
+      display: flex;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+      font-size: 0.92rem;
+      color: #2d3748;
+      align-items: flex-start;
+    }
+
+    .driver-dot {
+      width: 8px;
+      height: 8px;
+      min-width: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      margin-top: 6px;
+    }
+
+    /* COMPETITION */
+    #competition { background: white; }
+
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    }
+
+    .comp-table thead {
+      background: var(--dark);
+      color: white;
+    }
+
+    .comp-table th {
+      padding: 14px 20px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.3px;
+    }
+
+    .comp-table th:not(:first-child) { text-align: center; }
+
+    .comp-table td {
+      padding: 14px 20px;
+      border-bottom: 1px solid #e8f0ec;
+      color: #2d3748;
+    }
+
+    .comp-table td:not(:first-child) { text-align: center; }
+
+    .comp-table tr:last-child td { border-bottom: none; }
+
+    .comp-table .threshold-row {
+      background: var(--green-pale);
+      font-weight: 700;
+    }
+
+    .comp-table .threshold-row td { color: var(--dark); }
+
+    .yes { color: #1a7a4a; font-weight: 700; }
+    .no { color: #c0392b; font-weight: 700; }
+    .partial { color: #e67e22; font-weight: 600; }
+
+    /* BUSINESS MODEL */
+    #business { background: var(--dark); color: white; }
+
+    #business .section-label { color: #7adba0; }
+    #business h2 { color: white; }
+    #business .section-intro { color: rgba(255,255,255,0.65); }
+
+    .biz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .biz-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+
+    .biz-card h3 {
+      color: #7adba0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .biz-card p {
+      color: rgba(255,255,255,0.75);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .biz-card .big-text {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: white;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    /* MILESTONES */
+    #milestones { background: var(--light); }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+      max-width: 760px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--green), #7adba0);
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.75rem;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      background: var(--green);
+      border-radius: 50%;
+      border: 3px solid var(--light);
+      box-shadow: 0 0 0 2px var(--green);
+    }
+
+    .timeline-item .time-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-item h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-item p {
+      font-size: 0.88rem;
+      color: var(--grey);
+    }
+
+    .milestone-goal {
+      background: var(--green);
+      color: white;
+      border-radius: 10px;
+      padding: 1.2rem 1.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-top: 1rem;
+    }
+
+    .milestone-goal .goal-icon { font-size: 1.5rem; }
+
+    /* TEAM */
+    #team { background: white; }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .team-card {
+      border: 1.5px solid #d4e8dc;
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.25s;
+    }
+
+    .team-card:hover {
+      border-color: var(--green);
+      box-shadow: 0 6px 20px rgba(26,122,74,0.1);
+      transform: translateY(-2px);
+    }
+
+    .avatar {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--green), var(--green-light));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: white;
+      margin: 0 auto 1rem;
+    }
+
+    .team-card .name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .team-card .role {
+      font-size: 0.78rem;
+      color: var(--green);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 0.6rem;
+    }
+
+    .team-card .bio {
+      font-size: 0.82rem;
+      color: var(--grey);
+      line-height: 1.5;
+    }
+
+    /* FINANCIALS */
+    #financials {
+      background: linear-gradient(135deg, #0d2818 0%, #1a4a2e 100%);
+      color: white;
+    }
+
+    #financials .section-label { color: #7adba0; }
+    #financials h2 { color: white; }
+    #financials .section-intro { color: rgba(255,255,255,0.65); }
+
+    .fin-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .fin-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+
+    .fin-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #7adba0;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .budget-bar {
+      margin-bottom: 1.2rem;
+    }
+
+    .budget-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 0.4rem;
+    }
+
+    .budget-label .pct {
+      color: #7adba0;
+      font-weight: 700;
+    }
+
+    .bar-track {
+      height: 8px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2aa05f, #7adba0);
+      border-radius: 4px;
+    }
+
+    .phase-items { list-style: none; }
+
+    .phase-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.9rem;
+    }
+
+    .phase-item:last-child { border-bottom: none; }
+
+    .phase-item .phase-name { color: rgba(255,255,255,0.8); }
+
+    .phase-item .phase-val {
+      font-weight: 700;
+      color: white;
+    }
+
+    /* IMPACT */
+    #impact { background: var(--green-pale); }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .impact-card {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      text-align: center;
+    }
+
+    .impact-num {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--green);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .impact-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .impact-card p {
+      font-size: 0.85rem;
+      color: var(--grey);
+      line-height: 1.5;
+    }
+
+    /* CTA */
+    #contact {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 100px 5%;
+    }
+
+    #contact .section-label { color: #7adba0; }
+    #contact h2 { color: white; margin-bottom: 1rem; }
+    #contact p { color: rgba(255,255,255,0.65); max-width: 560px; margin: 0 auto 2.5rem; font-size: 1.05rem; }
+
+    .contact-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2.5rem;
+    }
+
+    .contact-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 1.2rem 1.8rem;
+      min-width: 200px;
+    }
+
+    .contact-card .c-name {
+      font-weight: 700;
+      color: white;
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-card .c-role {
+      font-size: 0.78rem;
+      color: #7adba0;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-card .c-email {
+      font-size: 0.83rem;
+      color: rgba(255,255,255,0.55);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #07100c;
+      padding: 2rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer .logo { font-weight: 800; color: var(--green-light); }
+    footer .copy { font-size: 0.82rem; color: rgba(255,255,255,0.35); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 0 4%; }
+      .nav-links { display: none; }
+      .solution-layout,
+      .market-layout,
+      .fin-layout { grid-template-columns: 1fr; gap: 2rem; }
+      section { padding: 60px 5%; }
+      .hero { padding: 90px 5% 50px; }
+      .hero-stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Threshold<span>Bio</span></div>
+    <ul class="nav-links">
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#solution">Solution</a></li>
+      <li><a href="#market">Market</a></li>
+      <li><a href="#business">Business</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#financials">Financials</a></li>
+      <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-badge">SBIR Phase I &nbsp;|&nbsp; Seed-Stage Opportunity</div>
+      <h1>Engineering Crops<br />That Feed <em>Themselves</em></h1>
+      <p>
+        Threshold Bio is making staple crops nitrogen self-sufficient — encoding biological nitrogen fixation directly into plant genomes as a heritable, seed-transmissible trait. No fertilizer. No annual inputs. No soil dependency.
+      </p>
+      <div class="hero-buttons">
+        <a href="#solution" class="btn-primary">See the Technology</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="num">$100B+</span>
+          <span class="label">Target Market</span>
+        </div>
+        <div class="hero-stat">
+          <span class="num">40%</span>
+          <span class="label">Fertilizer Reduction</span>
+        </div>
+        <div class="hero-stat">
+          <span class="num">$10/ac</span>
+          <span class="label">Royalty Revenue</span>
+        </div>
+        <div class="hero-stat">
+          <span class="num">2031</span>
+          <span class="label">Commercial Launch</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section id="problem">
+    <p class="section-label">The Problem</p>
+    <h2>Nitrogen Fertilizer is Broken</h2>
+    <p class="section-intro">
+      Modern agriculture is addicted to synthetic nitrogen. It costs a trillion dollars a year, wastes half of what's applied, and is accelerating a global environmental crisis — yet staple crops cannot exist without it.
+    </p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <span class="stat">$100B+</span>
+        <h3>Global Fertilizer Market</h3>
+        <p>Synthetic nitrogen fertilizer underpins the food supply for ~4 billion people. The market is projected to grow at 2.5% CAGR through 2030 — with zero durable alternatives.</p>
+      </div>
+      <div class="problem-card">
+        <span class="stat">&lt;50%</span>
+        <h3>Nitrogen Use Efficiency</h3>
+        <p>More than half of all applied fertilizer is lost — leached into groundwater, volatilized into N₂O, or washed into waterways. Farmers pay for inputs they never capture.</p>
+      </div>
+      <div class="problem-card">
+        <span class="stat">1–2%</span>
+        <h3>Global Energy Consumed</h3>
+        <p>The Haber-Bosch process — the century-old method for making synthetic nitrogen — consumes 1-2% of total global energy output annually, producing 150M metric tons of fertilizer.</p>
+      </div>
+      <div class="problem-card">
+        <span class="stat">265×</span>
+        <h3>N₂O vs. CO₂ Warming</h3>
+        <p>Nitrous oxide from over-fertilization has 265x the warming potential of CO₂ over 100 years. Agricultural nitrogen is responsible for ~10% of U.S. greenhouse gas emissions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section id="solution">
+    <p class="section-label">Our Solution</p>
+    <h2>Nitrogen Fixation, Built Into the Seed</h2>
+    <p class="section-intro">
+      We integrate a synthetic, plant-optimized <em>nif</em> gene cassette directly into the crop genome — giving plants the ability to convert atmospheric nitrogen into ammonia inside their own chloroplasts.
+    </p>
+    <div class="solution-layout">
+      <div class="solution-visual">
+        <div class="dna-steps">
+          <div class="dna-step">
+            <div class="step-num">1</div>
+            <div class="step-text">
+              <h4>Synthetic nif Gene Cassette</h4>
+              <p>Co-optimized expression of nifH, nifD, nifK, and 9 accessory genes from A. vinelandii — codon-optimized for monocot plant expression.</p>
+            </div>
+          </div>
+          <div class="dna-step">
+            <div class="step-num">2</div>
+            <div class="step-text">
+              <h4>Chloroplast Targeting</h4>
+              <p>Nitrogenase components are routed to the chloroplast stroma — a natural reducing environment with partial oxygen exclusion, Fe-S biosynthetic machinery, and abundant reductant.</p>
+            </div>
+          </div>
+          <div class="dna-step">
+            <div class="step-num">3</div>
+            <div class="step-text">
+              <h4>Stable Genomic Integration</h4>
+              <p>CRISPR-mediated insertion at genomic safe harbor loci ensures single-locus, Mendelian inheritance. Confirmed via Southern blot, RT-PCR, and acetylene reduction assay (ARA).</p>
+            </div>
+          </div>
+          <div class="dna-step">
+            <div class="step-num">4</div>
+            <div class="step-text">
+              <h4>Heritable, Seed-Transmissible Trait</h4>
+              <p>The trait is inherited uniformly across generations — compatible with existing breeding, seed certification, and commercial licensing pipelines.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <ul class="solution-points">
+          <li><span class="check">&#10003;</span><strong>No external microbial inoculants</strong> — fixation is encoded in the plant genome, not dependent on soil microbiomes or application timing.</li>
+          <li><span class="check">&#10003;</span><strong>No annual re-application</strong> — buy the seed once; the trait is inherited by every subsequent generation.</li>
+          <li><span class="check">&#10003;</span><strong>Not soil-condition dependent</strong> — works in conventional, no-till, and precision agriculture systems without modification.</li>
+          <li><span class="check">&#10003;</span><strong>20–40% fertilizer reduction</strong> — targeted reduction in exogenous nitrogen requirement without yield penalty, validated in controlled trials.</li>
+          <li><span class="check">&#10003;</span><strong>Drop-in for existing supply chains</strong> — trait stacks seamlessly with Tier 1 seed company breeding programs and commercial licensing pipelines.</li>
+          <li><span class="check">&#10003;</span><strong>Validated in model system</strong> — stable integration and transcriptional activity demonstrated in <em>N. benthamiana</em>; maize (B73) transformation underway.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFFERENTIATORS -->
+  <section id="differentiators">
+    <p class="section-label">Technical Innovation</p>
+    <h2>Four Patentable Differentiators</h2>
+    <p class="section-intro">
+      Threshold Bio's approach is technically distinct from every existing nitrogen management strategy — and commercially defensible.
+    </p>
+    <div class="diff-grid">
+      <div class="diff-card">
+        <div class="diff-icon">&#129516;</div>
+        <h3>Multi-Gene Synthetic Cassette</h3>
+        <p>Co-expresses the minimum functional nif gene set under coordinated, plant-optimized promoters with synthetic polycistronic architecture — designed ground-up for plant cellular physiology.</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-icon">&#128310;</div>
+        <h3>Plastid-Targeted O₂ Protection</h3>
+        <p>Chloroplast stroma provides a reducing environment, controlled O₂ microenvironment, and endogenous Fe-S cluster biosynthesis — the critical bottleneck for plant nitrogenase activity.</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-icon">&#127922;</div>
+        <h3>Tunable Promoter Library</h3>
+        <p>100-fold range of transcriptional activity allows optimization of nitrogenase expression without pleiotropic stress or competition with photosynthetic carbon metabolism.</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-icon">&#127807;</div>
+        <h3>Heritable Seed Trait</h3>
+        <p>Stably integrated, Mendelian inheritance, uniformly expressing across plant generations — the only approach targeting true seed-transmissible nitrogen fixation in a commercially relevant timeline.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKET -->
+  <section id="market">
+    <p class="section-label">Market Opportunity</p>
+    <h2>A Trillion-Dollar Input Problem</h2>
+    <p class="section-intro">
+      Corn alone consumes over 40% of U.S. synthetic nitrogen fertilizer. Regulatory and energy pressures are accelerating demand for a durable solution. We're building it.
+    </p>
+    <div class="market-layout">
+      <div class="market-numbers">
+        <div class="market-num-card">
+          <span class="big">$100B+</span>
+          <span class="desc">Global synthetic nitrogen fertilizer market — growing 2.5% CAGR through 2030.</span>
+        </div>
+        <div class="market-num-card">
+          <span class="big">140–180 kg/ha</span>
+          <span class="desc">Nitrogen applied per hectare per season on U.S. corn — the primary initial target crop.</span>
+        </div>
+        <div class="market-num-card">
+          <span class="big">$10/acre</span>
+          <span class="desc">Per-acre royalty model across global corn, wheat, and rice acreage: conservatively billions annually.</span>
+        </div>
+        <div class="market-num-card">
+          <span class="big">1,200+ ac</span>
+          <span class="desc">Average U.S. corn operation size — significant economic incentive for any input cost reduction.</span>
+        </div>
+      </div>
+      <div class="market-drivers">
+        <h3>Why Now</h3>
+        <div class="driver-item">
+          <div class="driver-dot"></div>
+          <span><strong>EU Farm to Fork Strategy</strong> mandates 20% reduction in fertilizer use by 2030 — creating regulatory demand across European markets.</span>
+        </div>
+        <div class="driver-item">
+          <div class="driver-dot"></div>
+          <span><strong>U.S. state-level restrictions</strong> on nitrogen runoff are tightening, particularly in Chesapeake Bay and Gulf of Mexico watersheds.</span>
+        </div>
+        <div class="driver-item">
+          <div class="driver-dot"></div>
+          <span><strong>Energy price volatility</strong> makes Haber-Bosch economics unpredictable — crop input costs spiked 80-200% in 2022 alone.</span>
+        </div>
+        <div class="driver-item">
+          <div class="driver-dot"></div>
+          <span><strong>Synthetic biology is mature enough</strong> — nitrogenase biochemistry, transplastomic tools, and CRISPR site-specific integration have converged on a technically tractable window.</span>
+        </div>
+        <div class="driver-item">
+          <div class="driver-dot"></div>
+          <span><strong>Seed company pipeline pressure</strong> — Tier 1 companies are actively seeking differentiated trait portfolios with durable IP positions ahead of patent cliffs.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPETITION -->
+  <section id="competition">
+    <p class="section-label">Competitive Landscape</p>
+    <h2>No One Else Has Done This</h2>
+    <p class="section-intro">
+      Every existing approach either fails to deliver heritable nitrogen fixation, requires annual re-application, or remains decades away from commercial relevance.
+    </p>
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Approach</th>
+          <th>Heritable Trait</th>
+          <th>No Re-Application</th>
+          <th>Proven in Crop</th>
+          <th>Commercial Timeline</th>
+          <th>N₂ Fixation Rate</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="threshold-row">
+          <td><strong>Threshold Bio (nif cassette)</strong></td>
+          <td class="yes">Yes</td>
+          <td class="yes">Yes</td>
+          <td class="yes">Phase I</td>
+          <td class="yes">~2031</td>
+          <td class="yes">20–40% reduction</td>
+        </tr>
+        <tr>
+          <td>Pivot Bio / Joyn Bio (microbial inoculants)</td>
+          <td class="no">No</td>
+          <td class="no">No — annual</td>
+          <td class="partial">Yes (limited)</td>
+          <td class="yes">Commercial now</td>
+          <td class="partial">0–30 kg N/ha, high variance</td>
+        </tr>
+        <tr>
+          <td>Rhizobial symbiosis engineering</td>
+          <td class="partial">Potential</td>
+          <td class="partial">Potential</td>
+          <td class="no">No staple crop</td>
+          <td class="no">15–20+ years</td>
+          <td class="no">Not demonstrated</td>
+        </tr>
+        <tr>
+          <td>Enhanced NUE breeding</td>
+          <td class="yes">Yes</td>
+          <td class="yes">Yes</td>
+          <td class="yes">Yes</td>
+          <td class="yes">Commercial</td>
+          <td class="no">Marginal reduction only</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- BUSINESS MODEL -->
+  <section id="business">
+    <p class="section-label">Business Model</p>
+    <h2>B2B Trait Licensing</h2>
+    <p class="section-intro">
+      We develop and validate the nitrogen fixation trait, then license it to Tier 1 seed companies — capturing value through upfront fees and per-acre royalties without carrying commercial-scale seed production costs.
+    </p>
+    <div class="biz-grid">
+      <div class="biz-card">
+        <h3>Primary Revenue</h3>
+        <span class="big-text">$10/acre</span>
+        <p>Per-acre royalty model on licensed trait in commercial seed products. Upfront licensing fees from co-development agreements with Tier 1 companies (Bayer, Corteva, Syngenta, BASF).</p>
+      </div>
+      <div class="biz-card">
+        <h3>Partners &amp; Customers</h3>
+        <span class="big-text">Tier 1</span>
+        <p>Primary customers are major agrochemical and seed companies seeking differentiated, IP-protected traits. Secondary: large-scale commodity grain growers (avg. 1,200+ acre corn operations) benefit from reduced input costs.</p>
+      </div>
+      <div class="biz-card">
+        <h3>Secondary Revenue</h3>
+        <span class="big-text">Direct Seed</span>
+        <p>Direct seed sales retained in markets where commercial rights are not exclusively licensed — capturing upside in markets underserved by Tier 1 distribution.</p>
+      </div>
+      <div class="biz-card">
+        <h3>Path to Market</h3>
+        <span class="big-text">2031</span>
+        <p>Phase I proof-of-concept (2025) → Phase II controlled trials (2026–2027) → co-development term sheet (2028) → commercial seed product introduction (~2031). Non-dilutive SBIR funding bridges to first licensing revenue.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MILESTONES -->
+  <section id="milestones">
+    <p class="section-label">Roadmap</p>
+    <h2>Clear Milestones to Commercialization</h2>
+    <p class="section-intro">
+      Each milestone de-risks the technology and unlocks the next funding tranche — from proof-of-concept through commercial trait introduction.
+    </p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="time-label">Month 6</div>
+        <h3>Stable Integration & Transcription Confirmed</h3>
+        <p>Stable genomic integration and full-cassette transcriptional activity confirmed in N. benthamiana. Southern blot + RT-PCR validation.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="time-label">Month 12</div>
+        <h3>Nitrogenase Activity in Maize Chloroplasts</h3>
+        <p>Measurable nitrogenase activity by acetylene reduction assay (ARA) in maize chloroplast fractions. ¹⁵N₂ isotope incorporation confirmed.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="time-label">Month 18 (Phase II)</div>
+        <h3>10–20% Fertilizer Reduction in Controlled Trial</h3>
+        <p>Exogenous nitrogen requirement reduced 10-20% without yield penalty in controlled maize trial under nitrogen-limiting conditions.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="time-label">Month 30</div>
+        <h3>Validated in Elite Commercial Lines</h3>
+        <p>Trait performance validated in 2+ elite commercial inbred backgrounds — demonstrating breeding compatibility and commercial relevance.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="time-label">Month 36</div>
+        <h3>First Co-Development Term Sheet</h3>
+        <p>Signed co-development agreement with a Tier 1 seed company (Corteva, Bayer, Syngenta, or BASF) — first licensing revenue event.</p>
+      </div>
+    </div>
+    <div class="milestone-goal">
+      <span class="goal-icon">&#127942;</span>
+      <span>2031 Goal: Commercial nitrogen-fixing seed product in licensed market</span>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team">
+    <p class="section-label">The Team</p>
+    <h2>Built to Solve This Problem</h2>
+    <p class="section-intro">
+      Threshold Bio combines synthetic biology, plant transformation, nitrogenase biochemistry, and commercial ag strategy in one team.
+    </p>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="avatar">A</div>
+        <div class="name">Aekash Singh</div>
+        <div class="role">Synthetic Biology Lead</div>
+        <div class="bio">Biotech entrepreneur focused on engineering plant metabolic systems and next-gen agricultural biotechnology.</div>
+      </div>
+      <div class="team-card">
+        <div class="avatar">S</div>
+        <div class="name">Sophie Schaedel</div>
+        <div class="role">Plant Biology Lead</div>
+        <div class="bio">Plant biologist specializing in crop gene expression and metabolic pathway engineering.</div>
+      </div>
+      <div class="team-card">
+        <div class="avatar">C</div>
+        <div class="name">Cristal Ramirez</div>
+        <div class="role">COO</div>
+        <div class="bio">Leads project coordination and R&D execution across interdisciplinary biotechnology teams.</div>
+      </div>
+      <div class="team-card">
+        <div class="avatar">V</div>
+        <div class="name">Vincent Nappo</div>
+        <div class="role">Genetic Engineering Lead</div>
+        <div class="bio">Bioengineer leveraging informatics and laboratory skills to identify and implement synthetic biochemistry in engineered organisms.</div>
+      </div>
+      <div class="team-card">
+        <div class="avatar">B</div>
+        <div class="name">Brandon Shen</div>
+        <div class="role">Strategy &amp; Finance</div>
+        <div class="bio">Bioengineering and CS professional overseeing financial strategy, R&D budgeting, and fundraising.</div>
+      </div>
+      <div class="team-card">
+        <div class="avatar">Sg</div>
+        <div class="name">Sage Clokey</div>
+        <div class="role">CMO</div>
+        <div class="bio">Focuses on farmer adoption, crop economics, and scaling agricultural biotechnology platforms.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINANCIALS -->
+  <section id="financials">
+    <p class="section-label">Financials</p>
+    <h2>Capital-Efficient Path to Proof-of-Concept</h2>
+    <p class="section-intro">
+      SBIR non-dilutive funding bridges Threshold Bio from bench science to commercial-ready proof-of-concept — preserving equity through the highest-risk validation phase.
+    </p>
+    <div class="fin-layout">
+      <div class="fin-card">
+        <h3>Phase I Budget — $300K / 12 Months</h3>
+        <div class="budget-bar">
+          <div class="budget-label"><span>Lead PI Salary &amp; Research Support</span><span class="pct">28% — $84K</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:28%"></div></div>
+        </div>
+        <div class="budget-bar">
+          <div class="budget-label"><span>Plant Transformation Services</span><span class="pct">26% — $78K</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:26%"></div></div>
+        </div>
+        <div class="budget-bar">
+          <div class="budget-label"><span>Molecular Biology Consumables</span><span class="pct">24% — $72K</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:24%"></div></div>
+        </div>
+        <div class="budget-bar">
+          <div class="budget-label"><span>Chloroplast Assays &amp; IP Filings</span><span class="pct">22% — $66K</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:22%"></div></div>
+        </div>
+      </div>
+      <div class="fin-card">
+        <h3>Funding Phases</h3>
+        <ul class="phase-items">
+          <li class="phase-item">
+            <span class="phase-name">SBIR Phase I (Current)</span>
+            <span class="phase-val">~$300K</span>
+          </li>
+          <li class="phase-item">
+            <span class="phase-name">SBIR Phase II</span>
+            <span class="phase-val">~$2M</span>
+          </li>
+          <li class="phase-item">
+            <span class="phase-name">Seed Round (Post Phase I)</span>
+            <span class="phase-val">TBD</span>
+          </li>
+          <li class="phase-item">
+            <span class="phase-name">First Licensing Revenue</span>
+            <span class="phase-val">~2031</span>
+          </li>
+          <li class="phase-item">
+            <span class="phase-name">Legal Status</span>
+            <span class="phase-val">Delaware C-Corp</span>
+          </li>
+        </ul>
+        <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(122,219,160,0.1); border: 1px solid rgba(122,219,160,0.2); border-radius: 8px;">
+          <p style="font-size: 0.85rem; color: rgba(255,255,255,0.7); line-height: 1.6;">
+            <strong style="color: #7adba0;">Non-dilutive SBIR funding</strong> finances proof-of-concept validation. Equity fundraising follows Phase I milestones — when technical risk is substantially reduced.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section id="impact">
+    <p class="section-label">Societal Impact</p>
+    <h2>Beyond the Return</h2>
+    <p class="section-intro">
+      If 40% of global corn production adopts a nitrogen-fixing variety reducing synthetic nitrogen by 40%, the projected environmental impact is staggering.
+    </p>
+    <div class="impact-grid">
+      <div class="impact-card">
+        <span class="impact-num">10–15M</span>
+        <h3>Metric Tons of Fertilizer Saved</h3>
+        <p>Annual reduction in synthetic nitrogen fertilizer production — equivalent to ~50 Haber-Bosch plants taken offline permanently.</p>
+      </div>
+      <div class="impact-card">
+        <span class="impact-num">30–45M</span>
+        <h3>Tons CO₂-eq Reduced</h3>
+        <p>Estimated annual greenhouse gas reduction from lower N₂O emissions — comparable to taking 7–10 million cars off the road each year.</p>
+      </div>
+      <div class="impact-card">
+        <span class="impact-num">~4B</span>
+        <h3>People Whose Food is Haber-Bosch Dependent</h3>
+        <p>Transforming nitrogen from a purchased input to an intrinsic crop capability directly improves food security for the world's most economically vulnerable farmers.</p>
+      </div>
+      <div class="impact-card">
+        <span class="impact-num">50%</span>
+        <h3>More Food Needed by 2050</h3>
+        <p>Global population will reach ~9.7 billion by 2050. Crops meeting 30–50% of their own nitrogen needs reduce the resource ceiling on food production.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / CONTACT -->
+  <section id="contact">
+    <p class="section-label">Get Involved</p>
+    <h2>Invest in the Future of Agriculture</h2>
+    <p>
+      Threshold Bio is raising SBIR Phase I funding and building early relationships with strategic investors and seed company partners. Reach out to learn more.
+    </p>
+    <div class="hero-buttons" style="justify-content:center; margin-top: 0.5rem;">
+      <a href="mailto:aesingh@ucsc.edu" class="btn-primary">Contact the Team</a>
+    </div>
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="c-name">Aekash Singh</div>
+        <div class="c-role">Synthetic Biology Lead</div>
+        <div class="c-email">aesingh@ucsc.edu</div>
+      </div>
+      <div class="contact-card">
+        <div class="c-name">Brandon Shen</div>
+        <div class="c-role">Strategy &amp; Finance</div>
+        <div class="c-email">blshen@ucsc.edu</div>
+      </div>
+      <div class="contact-card">
+        <div class="c-name">Sage Clokey</div>
+        <div class="c-role">CMO</div>
+        <div class="c-email">sclokey@ucsc.edu</div>
+      </div>
+      <div class="contact-card">
+        <div class="c-name">Sophie Schaedel</div>
+        <div class="c-role">Plant Biology Lead</div>
+        <div class="c-email">sschaede@ucsc.edu</div>
+      </div>
+      <div class="contact-card">
+        <div class="c-name">Cristal Ramirez</div>
+        <div class="c-role">COO</div>
+        <div class="c-email">cramir97@ucsc.edu</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="logo">ThresholdBio</div>
+    <div class="copy">Threshold Bio, Inc. &mdash; Delaware C-Corp &mdash; Confidential Investor Overview</div>
+  </footer>
+
+</body>
+</html>
